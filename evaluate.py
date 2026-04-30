@@ -91,9 +91,10 @@ def print_comparison(results: dict):
 
 # ── Main ──────────────────────────────────────────────────────────────────────
 
-def evaluate(num_episodes: int = 30):
-    agent = QLearningAgent()
-    agent.load(config.SAVE_PATH)
+def evaluate(num_episodes: int = 30, agent: QLearningAgent = None):
+    if agent is None:
+        agent = QLearningAgent()
+        agent.load(config.SAVE_PATH)
     agent.epsilon = 0.0   # fully greedy
 
     print(f"\nEvaluating over {num_episodes} episodes each ...")

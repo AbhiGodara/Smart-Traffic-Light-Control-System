@@ -78,7 +78,7 @@ class QLearningAgent:
         }
         with open(path, "wb") as f:
             pickle.dump(data, f)
-        print(f"[Agent] Q-table saved → {path}  ({len(self.q_table)} states)")
+        print(f"[Agent] Q-table saved -> {path}  ({len(self.q_table)} states)")
 
     def load(self, path: str = config.SAVE_PATH):
         if not os.path.exists(path):

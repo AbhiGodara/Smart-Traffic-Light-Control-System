@@ -17,7 +17,6 @@
 #   python main.py demo
 
 import argparse
-import sys
 
 
 def main():
@@ -82,9 +81,9 @@ def _run_demo():
     from train    import train
     from evaluate import evaluate
 
-    agent, rews, waits = train(resume=False)
+    agent, rews, waits = train(resume=False, save_model=False)
     print("\n  Comparing to baselines ...")
-    evaluate(num_episodes=10)
+    evaluate(num_episodes=10, agent=agent)
 
 
 if __name__ == "__main__":

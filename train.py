@@ -50,7 +50,7 @@ def run_episode(env: TrafficEnvironment, agent: QLearningAgent, train: bool = Tr
     }
 
 
-def train(resume: bool = False):
+def train(resume: bool = False, save_model: bool = True):
     """Full training loop with periodic evaluation and CSV logging."""
     env   = TrafficEnvironment()
     agent = QLearningAgent()
@@ -69,7 +69,7 @@ def train(resume: bool = False):
     print("=" * 60)
     print("  Smart Traffic Light — Q-Learning Training")
     print(f"  Episodes : {config.NUM_EPISODES}")
-    print(f"  α={config.ALPHA}  γ={config.GAMMA}  ε-decay={config.EPSILON_DECAY}")
+    print(f"  alpha={config.ALPHA}  gamma={config.GAMMA}  eps-decay={config.EPSILON_DECAY}")
     state_info = env.state_space_size()
     print(f"  State space: ~{state_info['total_states']} states")
     print("=" * 60)
@@ -118,11 +118,12 @@ def train(resume: bool = False):
                            stats["epsilon"], stats["states_visited"], elapsed)
 
         # Save checkpoint every 100 episodes
-        if ep % 100 == 0:
+        if save_model and ep % 100 == 0:
             agent.save(config.SAVE_PATH)
 
     # Final save
-    agent.save(config.SAVE_PATH)
+    if save_model:
+        agent.save(config.SAVE_PATH)
     csv_file.close()
 
     elapsed = time.time() - t_start
